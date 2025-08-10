@@ -35,3 +35,6 @@ tmp/
 *.backup
 *_backup.*
 backup/
+
+# AI Assistant Instructions (internal use only)
+AI_ASSISTANT_INSTRUCTIONS.md

@@ -744,6 +744,13 @@ def handle_regular_message(chat_id: int, user_id: int, message_text: str):
         
         start_time = time.time()
         
+        # Check if message contains image generation keywords
+        image_keywords = ['picture', 'image', 'photo', 'generate', 'draw', '图片', '照片', '生成', '画']
+        is_image_request = any(keyword in message_text.lower() for keyword in image_keywords)
+        
+        # Send typing action first
+        send_chat_action(chat_id, 'typing')
+        
         result = runpod_llm_chat_with_tools(
             prompt=message_text,
             user_id=str(user_id),

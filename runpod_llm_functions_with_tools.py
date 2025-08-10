@@ -265,6 +265,10 @@ def execute_tool_function(function_name: str, arguments: dict, user_context: dic
             model = arguments.get("model", "flux1-schnell-uncensored.safetensors")
             enable_nsfw = arguments.get("enable_nsfw", True)
             
+            # Send notification if callback is available
+            if user_context and 'notification_callback' in user_context:
+                user_context['notification_callback']('image_generation', prompt)
+            
             # 配置 RunPod 图像生成
             runpod_configure(use_public=True, pod_id=POD_ID)
             
@@ -364,6 +368,10 @@ def execute_tool_function(function_name: str, arguments: dict, user_context: dic
                     "type": "error",
                     "error": "Text is required for voice generation"
                 }
+            
+            # Send notification if callback is available
+            if user_context and 'notification_callback' in user_context:
+                user_context['notification_callback']('voice_generation', text)
             
             # Import voice generation function
             try:
